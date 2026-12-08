@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - AFL-2 Microservice</title>
+    <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1b365d 0%, #2b5876 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        color: #1e293b;
+    }
+    .card {
+        background: #ffffff;
+        width: 100%;
+        max-width: 440px;
+        padding: 32px;
+        border-radius: 14px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+    .card-wide { max-width: 680px; }
+    .badge {
+        display: inline-block;
+        background: #e0f2fe;
+        color: #0369a1;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 6px 0; color: #1b365d; font-size: 24px; }
+    .subtitle { margin: 0 0 22px 0; color: #64748b; font-size: 14px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.2s;
+    }
+    input:focus { outline: none; border-color: #1b365d; }
+    .btn {
+        width: 100%;
+        padding: 12px;
+        background: #1b365d;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    .btn:hover { background: #27497a; }
+    .btn-logout {
+        background: #dc2626;
+        width: auto;
+        padding: 10px 20px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-logout:hover { background: #b91c1c; }
+    .alert {
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .footer-link { text-align: center; margin-top: 18px; font-size: 13.5px; color: #475569; }
+    .footer-link a { color: #1b365d; font-weight: 600; text-decoration: none; }
+    .footer-link a:hover { text-decoration: underline; }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 20px 0;
+    }
+    .stat-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+    }
+    .stat-label { font-size: 11.5px; color: #64748b; text-transform: uppercase; font-weight: 600; }
+    .stat-value { font-size: 15px; color: #0f172a; font-weight: 700; margin-top: 4px; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; color: #1b365d; font-weight: 600; }
+</style>
+</head>
+<body>
+    <div class="card">
+        <span class="badge">Container ID: {{ container_id }}</span>
+        <h2>Buat Akun Baru</h2>
+        <p class="subtitle">AFL-2 Microservice Auth (Flask + PostgreSQL)</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/register">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Masukkan username (min. 3 karakter)" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Masukkan password" required>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password" placeholder="Ulangi password" required>
+            </div>
+            <button type="submit" class="btn">Daftar Sekarang</button>
+        </form>
+        <div class="footer-link">
+            Sudah punya akun? <a href="/login">Login di sini</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: afl2_postgres_db
+    restart: always
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - microservice_net
+
+  web1:
+    build: ./web
+    container_name: afl2_web_1
+    restart: always
+    environment:
+      DB_HOST: db
+      DB_NAME: auth_db
+      DB_USER: postgres
+      DB_PASS: postgres123
+      SECRET_KEY: afl2-secret-key-2026
+    depends_on:
+      - db
+    networks:
+      - microservice_net
+
+  web2:
+    build: ./web
+    container_name: afl2_web_2
+    restart: always
+    environment:
+      DB_HOST: db
+      DB_NAME: auth_db
+      DB_USER: postgres
+      DB_PASS: postgres123
+      SECRET_KEY: afl2-secret-key-2026
+    depends_on:
+      - db
+    networks:
+      - microservice_net
+
+  nginx:
+    image: nginx:alpine
+    container_name: afl2_load_balancer
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - web1
+      - web2
+    networks:
+      - microservice_net
+
+volumes:
+  postgres_data:
+
+networks:
+  microservice_net:
+    driver: bridge
